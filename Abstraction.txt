@@ -1,0 +1,37 @@
+Abstraction:
+it simplifies (or summarizing) complex implementation by having class based on essential behaviors and properties.
+it is the process of hiding certain details and showing only essential information to the user.
+eg: brake pedal pressed will have a break but do you know all the process that takes when to press the brake pedal
+
+you can achieve through 2 process
+1. Abstract class= 
+	- they don't have body or definition (the method with body is called concrete method)
+	- you can have both abstract or concrete method inside abstract class
+	- if you make the abstract becomes a parent then the child should provide the body for the method 
+	- abstract class is used to share common structure.. Prime example will be like a resutarnt charges different cards like Visa, Amex, Apple, Giftcard , Debit card
+
+		public abstract class payment{ //abstract class
+			public abstract class makePayment(); // abstract method
+			public abstract class cancelPayment();
+			public abstract class refund();
+			they will share the method but they have their own body
+	check shape.java
+	eg: public abstract class class_Name like this signature or 
+
+2. Interface: example: IShape
+	new -> java class -> select interface
+	- you don't have to put abstract keyword in interface. they still will not have no body
+	- it has a default on public so you don't have to specify the method public
+	- you do is implements rather than extends on the interface
+		
+		public interface iShape {
+    			void calculateArea(); //abstract method
+
+			    void calculatePerimeter();
+
+			    void calculateVolume();
+			}
+	- Use interface when you have multiple inheritance as class cannot carry multiple inheritance. 
+	- Interface cannot have field like String name, String address but you can have a final 
+
+if you need the state of an object then use class.

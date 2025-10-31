@@ -1,0 +1,82 @@
+package OOP;
+
+public class BankAccount {
+    //Attributes/Properties
+    String accountNumber;
+    String accountHolderName;
+    Double balance;
+    String nameOfBank;
+    String accType;
+    String branch;
+    Integer pin; // this is wrapper class ->class always uses wrapper class
+    boolean isActive;
+
+    //default constructor
+    //public BankAccount(){}
+
+    //Parameterized constructor
+    public BankAccount(String nameOfBank, String accountHolderName, double balance) {
+        this.nameOfBank = nameOfBank;
+        this.accountHolderName = accountHolderName;
+        this.balance = balance;
+        this.isActive = true;
+    }
+
+    //Behaviours/Methods
+    public void createNewAccount() {
+    }
+
+    public void closeAccount() {
+        this.isActive = false;
+        System.out.println("Account has been closed");
+    }
+
+    public void deposit(double amount) {
+        this.balance += amount;
+        System.out.println("Deposited: $" + amount);
+    }
+
+    public void withdraw(Double amount) {
+        if (this.balance < amount) {
+            System.out.println("Insufficient Funds");
+        } else {
+            this.balance -= amount;
+            System.out.println("Withdrawal Successful. Please collect your money");
+        }
+    }
+
+    public void fundTransfer(double amount, BankAccount receiver) {
+        if (this.balance >= amount) {
+            this.balance -= amount;
+            receiver.balance += amount;
+            System.out.println("Transferred $" + amount + " to " + receiver.accountHolderName);
+        } else {
+            System.out.println("Insufficient funds to transfer.");
+        }
+
+
+        public static void main(String[] args){
+            BankAccount bishalAccount = new BankAccount("Bank of America", "Bishal Shrestha", 50000000F); //Parameterized constructor
+            System.out.println(bishalAccount.accountHolderName);
+            System.out.println(bishalAccount.nameOfBank);
+            System.out.println(bishalAccount.balance);
+
+            //default constructor
+            //BankAccount alinaAccount = new BankAccount();
+            // bishalAccount.accountHolderName = "Bishal Shrestha";
+            // bishalAccount.accountNumber = "1234567890";
+            // bishalAccount.balance = 1000000f;
+            // bishalAccount.nameOfBank = "Bank of America";
+            //object name.fieldname = value;
+
+
+
+
+            // bishalAccount.createNewAccount();
+            //bishalAccount.closeAccount();
+            //bishalAccount.deposit();
+            //bishalAccount.withdraw();
+            //bishalAccount.fundTransfer();
+        }
+    }
+}

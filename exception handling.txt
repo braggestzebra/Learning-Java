@@ -1,0 +1,78 @@
+Try Catch (exception handling - error handling)
+-every program has error while coding so we need to fix the error
+ - there 2 types of error handling
+  1) one before running the code (compile-time error or checked Exception)
+	-> 
+  2) one that happens while running the code (logical error or unchecked Exception)
+	-  //System.out.printn("hello"); //this is syntax error
+        //System.out.println(s/o); // Unchecked exception 
+	
+    3) Error- Irrecoverable exception
+
+as the user doesn't understand the error and as the error is handled it is called exception handling.
+there are 3 types we read for now
+1) try: if you have a doubt and you want to try that line just to check error. it can have any numbers of line.
+
+
+2) catch: is used to handle exception. We do need try to use catch. you have multiple catch for multiple exception
+ example of try and catch:
+  int num1= 5, num2=0;
+        System.out.println("program Started");
+      //  System.out.println(5/0); //pre-termination as there is error on this line
+        // we will use try as an example
+         try {
+            System.out.println (num1/num2);
+            System.out.println(name.length());
+                    } catch (ArithmeticException | ArrayIndexOutOfBoundsException e) {
+            e.printStackTrace();
+            System.out.println("Exception caught" + e.getMessage());
+             }catch (NullPointerException e) {
+            e.printStackTrace();
+            System.out.println("New exception caught " + e.getMessage());
+            }catch (Exception e) {
+            System.out.println("Global Exception caught" + e.getMessage());
+
+             } finally { 
+            System.out.println("Finally block is executed");
+
+3) Finally: it will execute the block of code even if there are an exception 
+	imagine there is you went to ATM and the correct pin doesnot work it should return the card back
+eg:	 public static void main(String[] args) {
+        int num1= 5, num2= 0;
+        System.out.println("program Started");
+      //  System.out.println(5/0); //pre-termination as there is error on this line
+        // we will use try as an example
+        try {
+            System.out.println (num1/num2);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Exception caught" +e.getMessage());
+        } finally {
+            System.out.println("Finally block is executed");
+        }
+        System.out.println("program ended");
+
+-- there are different kind of exception (every exception have parent throwable)
+--- exception is parent of all exception (Exception e)
+
+4) Throw : it is used sometimes we have to throw out the exception
+eg: System.out.println("Please enter your age:");
+        byte age = in.nextByte();
+        try {
+        if (age < 18){
+            throw new InvalidVoterException("Invalid voter");
+            //System.out.println("Invalid age to vote");
+        } else {
+            System.out.println("Valid age to vote");
+        }
+
+
+5) Custom exception mean we can have our own exception
+	-> here is a simple custom defined or user defined exception:
+	public class InvalidVoterException extends Exception{ //making it parent
+    		public InvalidVoterException(String message){
+        	super(message);
+    }        
+}
+6) throws: 
